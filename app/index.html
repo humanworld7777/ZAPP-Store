@@ -209,11 +209,88 @@
   .crumbs { margin: 0 0 .75rem; font-size: .9rem; }
   .foot { text-align: center; padding: 2rem 1rem 3rem; color: var(--muted); font-size: .9rem; }
   .foot p { margin: 0; }
+  /* ---- announcement strip ---- */
+  .ticker { overflow: hidden; background: var(--accent); color: var(--accent-text); font-weight: 700; font-size: .9rem; white-space: nowrap; }
+  .ticker:empty { display: none; }
+  .ticker-track { display: inline-flex; padding: .45rem 0; animation: ticker 30s linear infinite; will-change: transform; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-item { padding-right: 3rem; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---- animated welcome ---- */
+  .welcome { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; text-align: center; padding: 2rem; color: #fff; cursor: pointer; overflow: hidden;
+    background: radial-gradient(circle at 25% 20%, rgba(255,154,91,.75), transparent 55%), radial-gradient(circle at 80% 85%, rgba(255,77,141,.7), transparent 50%), linear-gradient(135deg, #2b1055, #7a2048);
+    animation: welcomeIn .4s ease both; }
+  .welcome.out { animation: welcomeOut .45s ease both; pointer-events: none; }
+  @keyframes welcomeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes welcomeOut { to { opacity: 0; transform: scale(1.04); visibility: hidden; } }
+  .w-sparks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .w-spark { position: absolute; top: -12%; left: var(--x); font-size: 1.8rem; opacity: .85; animation: fall 3.6s linear var(--d) infinite; }
+  @keyframes fall { to { transform: translateY(120vh) rotate(360deg); } }
+  .w-inner { position: relative; z-index: 1; display: grid; gap: .75rem; justify-items: center; }
+  .w-bolt { font-size: clamp(3.5rem, 12vw, 6rem); line-height: 1; animation: boltZap 1s cubic-bezier(.2,1.4,.4,1) both, glow 1.6s ease-in-out 1s infinite; }
+  @keyframes boltZap { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 60% { transform: scale(1.3) rotate(8deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+  @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 6px #ffd166); } 50% { filter: drop-shadow(0 0 22px #ffd166); } }
+  .w-title { font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 800; letter-spacing: .02em; margin: 0; color: #fff; }
+  .w-letter { display: inline-block; opacity: 0; transform: translateY(24px) scale(.6); animation: letterPop .5s cubic-bezier(.2,1.4,.4,1) forwards; }
+  @keyframes letterPop { to { opacity: 1; transform: none; } }
+  .w-sub { font-size: 1.15rem; margin: 0; opacity: 0; animation: fadeUp .6s ease 1.3s forwards; }
+  .w-cta { opacity: 0; animation: fadeUp .6s ease 1.6s forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ---- hero ---- */
+  .hero { background: linear-gradient(120deg, var(--hero-a), var(--hero-b), var(--hero-a)); background-size: 200% 200%; animation: heroShift 14s ease-in-out infinite; }
+  @keyframes heroShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .hero-word { display: inline-block; opacity: 0; transform: translateY(18px); animation: fadeUp .6s ease forwards; }
+  .hero-line { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
+  .rotator { display: inline-block; color: var(--accent); transition: opacity .25s ease, transform .25s ease; }
+  .rotator.swap { opacity: 0; transform: translateY(8px); }
+  .art-tile { animation: floaty 4.5s ease-in-out infinite; animation-delay: calc(var(--i) * .4s); }
+  @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-12px) rotate(var(--r)); } }
+
+  /* ---- offer banners ---- */
+  .promo { position: relative; margin-bottom: 1.5rem; }
+  .promo-viewport { overflow: hidden; border-radius: 22px; box-shadow: var(--shadow); }
+  .promo-track { display: flex; transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+  .promo-slide { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1.75rem 2rem; min-height: 150px; text-decoration: none; color: #fff;
+    background: linear-gradient(120deg, hsl(var(--h) 75% 40%), hsl(calc(var(--h) + 35) 80% 50%)); }
+  .promo-icon { font-size: 3.4rem; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .promo-copy { flex: 1 1 220px; display: grid; gap: .2rem; }
+  .promo-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 800; opacity: .9; }
+  .promo-title { font-size: clamp(1.3rem, 3.4vw, 2rem); line-height: 1.15; }
+  .promo-text { opacity: .95; }
+  .promo-cta { background: #fff; color: #222; border-color: #fff; }
+  .promo-arrow { position: absolute; top: 45%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.85); color: #222; font-size: 1.4rem; line-height: 1; }
+  .promo-arrow.prev { left: .6rem; }
+  .promo-arrow.next { right: .6rem; }
+  .dots { display: flex; justify-content: center; gap: .4rem; margin-top: .6rem; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; padding: 0; transition: width .25s ease; }
+  .dot.on { background: var(--accent); width: 24px; border-radius: 6px; }
+
+  /* ---- deals and prices ---- */
+  .badge-wrap { position: relative; display: block; }
+  .deal-badge { position: absolute; top: .5rem; left: .5rem; z-index: 1; background: #e03131; color: #fff; font-weight: 800; font-size: .8rem; padding: .2rem .55rem; border-radius: 999px; box-shadow: 0 4px 10px rgba(224, 49, 49, .35); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .5rem; }
+  .price-now { font-weight: 800; }
+  .price-was { color: var(--muted); font-weight: 400; font-size: .9em; }
+  .save-pill { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); font-weight: 700; font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; }
+  .saving { margin-top: 1rem; padding: .75rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--ok) 12%, var(--card)); color: var(--ok); font-weight: 700; }
+  .deal-tool { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .deal-tool input { width: 6rem; flex: none; }
+
+  /* ---- gentle for people who prefer less motion ---- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .w-letter, .hero-word, .w-sub, .w-cta { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
+<div class="ticker" id="ticker" aria-label="Offers and announcements"></div>
 <header class="top">
-  <a class="brand" href="#/home"><span class="bolt" aria-hidden="true">⚡</span><span id="brand-name">ZAPP Store</span></a>
+  <a class="brand" id="brand-link" href="#/home"><span class="bolt" aria-hidden="true">⚡</span><span id="brand-name">ZAPP Store</span></a>
   <nav id="nav" aria-label="Main"></nav>
 </header>
 <main id="view" aria-live="polite"></main>
@@ -255,6 +332,7 @@ const state = {
   poll: 0,
   adminFilter: "",
   categories: [],
+  catalog: [],
 };
 
 const $view = document.getElementById("view");
@@ -389,6 +467,13 @@ function setCartCount(cart) {
 }
 
 // ---------- navigation ----------
+let carouselTimer = null;
+let heroTimer = null;
+let welcomeOverlay = null;
+
+const reduceMotion = () =>
+  !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
 function renderNav() {
   const page = location.hash.split("/")[1] || "home";
   const link = (target, text, pages = [target]) =>
@@ -397,6 +482,7 @@ function renderNav() {
   const items = [
     link("home", "Home"),
     link("shop", "Shop", ["shop", "category", "product"]),
+    link("deals", "Deals ⚡"),
     link("cart", "Cart" + (state.cartCount ? " (" + state.cartCount + ")" : "")),
     link("orders", "My orders", ["orders", "track", "checkout"]),
   ];
@@ -411,6 +497,9 @@ function renderNav() {
 }
 
 async function render() {
+  // Stop the animations of the previous page
+  clearInterval(carouselTimer);
+  clearInterval(heroTimer);
   renderNav();
   const [, page = "home", arg] = location.hash.split("/");
   show(h("p", { class: "muted" }, "Loading…"));
@@ -418,6 +507,7 @@ async function render() {
     home: viewHome,
     shop: viewShop,
     category: viewShop,
+    deals: viewDeals,
     product: viewProduct,
     cart: viewCart,
     orders: viewOrders,
@@ -443,9 +533,10 @@ const shopState = { q: "", sort: "newest", inStock: false };
 
 const SORTS = {
   newest: (a, b) => b.id - a.id,
-  price_asc: (a, b) => a.price - b.price,
-  price_desc: (a, b) => b.price - a.price,
+  price_asc: (a, b) => a.sale_price - b.sale_price,
+  price_desc: (a, b) => b.sale_price - a.sale_price,
   rating: (a, b) => (b.rating_average || 0) - (a.rating_average || 0) || b.rating_count - a.rating_count,
+  deal: (a, b) => b.discount_percent - a.discount_percent || b.id - a.id,
 };
 
 function stars(value) {
@@ -463,16 +554,34 @@ function ratingLine(p) {
 // What the choices of a product are called: Size, Pack size ...
 const optionLabel = (p) => (p.category && p.category.option_label) || "Size";
 
-// "$4.00", or "From $3.00" when the sizes or packs are priced differently
-function priceLabel(p) {
-  const prices = (p.sizes || []).map((s) => (s.price != null ? s.price : p.price));
-  if (!prices.length) return money(p.price);
-  const lowest = Math.min(...prices);
-  return lowest === Math.max(...prices) ? money(lowest) : "From " + money(lowest);
+const hasDeal = (p) => (p.discount_percent || 0) > 0;
+
+// The lowest price a customer can pay for a product, and what it was before the deal
+function priceInfo(p) {
+  const sizes = p.sizes || [];
+  const sales = sizes.length ? sizes.map((s) => s.sale_price) : [p.sale_price];
+  const originals = sizes.length ? sizes.map((s) => (s.price != null ? s.price : p.price)) : [p.price];
+  const low = Math.min(...sales);
+  return { low, was: originals[sales.indexOf(low)], from: sales.length > 1 && low !== Math.max(...sales) };
+}
+
+// "$8.00  $10.00  -20%": the price now, the old price struck through, and a savings pill
+function priceParts(original, sale, percent, from = false, pill = true) {
+  const parts = [h("span", { class: "price-now" }, (from ? "From " : "") + money(sale))];
+  if (percent > 0) {
+    parts.push(h("s", { class: "price-was" }, money(original)));
+    if (pill) parts.push(h("span", { class: "save-pill" }, "Save " + percent + "%"));
+  }
+  return parts;
+}
+
+function priceLine(p) {
+  const info = priceInfo(p);
+  return h("p", { class: "price price-line" }, ...priceParts(info.was, info.low, p.discount_percent || 0, info.from, false));
 }
 
 function optionText(s, p) {
-  const own = s.price != null && s.price !== p.price ? " · " + money(s.price) : "";
+  const own = s.sale_price !== p.sale_price ? " · " + money(s.sale_price) : "";
   return s.label + own + (s.stock <= 0 ? " (sold out)" : "");
 }
 
@@ -492,41 +601,199 @@ function firstName() {
 
 const HUES = [18, 140, 340, 200, 275, 48, 170, 0];
 
-function productRow(title, subtitle, list) {
-  return h("section", {},
-    h("div", { class: "section-head" },
-      h("div", {}, h("h2", {}, title), h("p", { class: "muted small" }, subtitle)),
-      h("a", { href: "#/shop" }, "See all →")),
-    h("div", { class: "grid" }, list.map(productCard)));
+// ---------- the product list the whole page shares ----------
+function setCatalog(products) {
+  state.catalog = products;
+  renderTicker();
+}
+
+async function loadCatalog() {
+  try {
+    setCatalog(await api("/products", { auth: false }));
+  } catch (e) {
+    state.catalog = [];
+    renderTicker();
+  }
+}
+
+// The biggest discount in each category that has one, biggest first
+function dealSummary() {
+  const byCategory = new Map();
+  for (const p of state.catalog) {
+    if (!hasDeal(p) || !p.category) continue;
+    const entry = byCategory.get(p.category.id) || { id: p.category.id, name: p.category.name, slug: p.category.slug, icon: p.category.icon, max: 0, count: 0 };
+    entry.max = Math.max(entry.max, p.discount_percent);
+    entry.count += 1;
+    byCategory.set(p.category.id, entry);
+  }
+  return [...byCategory.values()].sort((a, b) => b.max - a.max);
+}
+
+// ---------- scrolling offers strip at the very top ----------
+function renderTicker() {
+  const strip = document.getElementById("ticker");
+  if (!strip) return;
+  const deals = dealSummary();
+  const messages = deals.length
+    ? deals.slice(0, 4).map((d) => "🔥 " + d.name + ": up to " + d.max + "% off")
+    : ["⚡ Welcome to " + STORE_NAME, "🛒 Groceries, fashion, home and beauty in one place"];
+  messages.push("✨ Happy shopping at " + STORE_NAME);
+  const items = messages.concat(messages);
+  strip.replaceChildren(h("div", { class: "ticker-track" }, items.map((m) => h("span", { class: "ticker-item" }, m))));
+}
+
+// ---------- animated welcome screen ----------
+function showWelcome() {
+  if (welcomeOverlay) return;
+  const letters = STORE_NAME.split("").map((ch, i) =>
+    h("span", { class: "w-letter", style: "animation-delay:" + (0.35 + i * 0.06) + "s" }, ch === " " ? " " : ch));
+  const sparks = ["⚡", "🛒", "🎁", "✨", "👕", "🍯", "⚡", "🥕"].map((icon, i) =>
+    h("span", { class: "w-spark", style: "--x:" + (6 + i * 12) + "%;--d:" + (i * 0.3) + "s" }, icon));
+
+  const overlay = h("div", { class: "welcome", role: "dialog", "aria-label": "Welcome to " + STORE_NAME },
+    h("div", { class: "w-sparks", "aria-hidden": "true" }, sparks),
+    h("div", { class: "w-inner" },
+      h("div", { class: "w-bolt", "aria-hidden": "true" }, "⚡"),
+      h("h2", { class: "w-title" }, letters),
+      h("p", { class: "w-sub" }, "Great picks. Crazy deals. Happy shopping!"),
+      h("button", { class: "btn big w-cta", type: "button" }, "Start shopping")));
+
+  function close() {
+    if (!welcomeOverlay) return;
+    welcomeOverlay = null;
+    clearTimeout(autoClose);
+    document.removeEventListener("keydown", onKey);
+    overlay.className = "welcome out";
+    setTimeout(() => overlay.remove(), 450);
+  }
+  function onKey(event) {
+    if (event.key === "Escape" || event.key === "Enter") close();
+  }
+  const autoClose = setTimeout(close, reduceMotion() ? 900 : 3300);
+  overlay.addEventListener("click", close);
+  document.addEventListener("keydown", onKey);
+  welcomeOverlay = overlay;
+  document.body.append(overlay);
+}
+
+// ---------- offer banners ----------
+function promoSlides() {
+  const slugFor = (word) => {
+    const found = state.categories.find((c) => c.name.toLowerCase().includes(word));
+    return found ? "#/category/" + found.slug : "#/shop";
+  };
+  const slides = dealSummary().slice(0, 3).map((d, i) => ({
+    icon: d.icon,
+    kicker: "Crazy savings",
+    title: d.name + ": up to " + d.max + "% off",
+    text: d.count + (d.count === 1 ? " product is" : " products are") + " on sale right now.",
+    cta: "Shop " + d.name + " deals",
+    href: "#/deals/" + d.slug,
+    hue: HUES[i % HUES.length],
+  }));
+  if (!slides.length) {
+    slides.push(
+      { icon: "🛒", kicker: "Stock up", title: "Everything for your pantry", text: "Rice, dal, spices, snacks and more.", cta: "Shop groceries", href: slugFor("grocer"), hue: 140 },
+      { icon: "👕", kicker: "New in", title: "Fresh looks for every day", text: "Tees, hoodies, kurtas and more.", cta: "Shop clothing", href: slugFor("cloth"), hue: 340 },
+      { icon: "🏠", kicker: "For your home", title: "Little things that make a home", text: "Kitchen and home essentials.", cta: "Shop home and kitchen", href: slugFor("home"), hue: 200 }
+    );
+  }
+  slides.push({ icon: "⭐", kicker: "Real reviews", title: "Rated by people who bought", text: "Only buyers can review, so the ratings are honest.", cta: "See top rated", href: "#/shop", hue: 48 });
+  return slides;
+}
+
+function promoCarousel() {
+  const slides = promoSlides();
+  let index = 0;
+
+  const track = h("div", { class: "promo-track" }, slides.map((slide) =>
+    h("a", { class: "promo-slide", href: slide.href, style: "--h:" + slide.hue },
+      h("div", { class: "promo-icon", "aria-hidden": "true" }, slide.icon),
+      h("div", { class: "promo-copy" },
+        h("span", { class: "promo-kicker" }, slide.kicker),
+        h("strong", { class: "promo-title" }, slide.title),
+        h("span", { class: "promo-text" }, slide.text)),
+      h("span", { class: "btn primary promo-cta" }, slide.cta))));
+
+  const dots = slides.map((slide, i) =>
+    h("button", { type: "button", class: "dot", "aria-label": "Show offer " + (i + 1), onclick: () => showSlide(i, true) }));
+
+  function showSlide(i, byUser = false) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = "translateX(-" + index * 100 + "%)";
+    dots.forEach((dot, j) => { dot.className = "dot" + (j === index ? " on" : ""); });
+    if (byUser) startAuto();
+  }
+  function startAuto() {
+    clearInterval(carouselTimer);
+    if (!reduceMotion() && slides.length > 1) carouselTimer = setInterval(() => showSlide(index + 1), 5000);
+  }
+
+  const box = h("section", { class: "promo", "aria-label": "Offers" },
+    h("div", { class: "promo-viewport" }, track),
+    slides.length > 1 ? h("button", { class: "promo-arrow prev", type: "button", "aria-label": "Previous offer", onclick: () => showSlide(index - 1, true) }, "‹") : null,
+    slides.length > 1 ? h("button", { class: "promo-arrow next", type: "button", "aria-label": "Next offer", onclick: () => showSlide(index + 1, true) }, "›") : null,
+    slides.length > 1 ? h("div", { class: "dots" }, dots) : null);
+  box.addEventListener("mouseenter", () => clearInterval(carouselTimer));
+  box.addEventListener("mouseleave", startAuto);
+  showSlide(0);
+  startAuto();
+  return box;
 }
 
 // ---------- home ----------
-async function viewHome() {
-  const products = await api("/products", { auth: false });
-  const cats = state.categories;
+function homeHero(cats) {
+  const words = ["Fresh groceries", "Fashion you will love", "Home essentials", "Beauty and care"];
+  const rotator = h("span", { class: "rotator" }, words[0]);
+  let at = 0;
+  if (!reduceMotion()) {
+    heroTimer = setInterval(() => {
+      at = (at + 1) % words.length;
+      rotator.className = "rotator swap";
+      setTimeout(() => {
+        rotator.replaceChildren(document.createTextNode(words[at]));
+        rotator.className = "rotator";
+      }, 260);
+    }, 2800);
+  }
+
+  const headline = ("Welcome to " + STORE_NAME).split(" ").map((word, i) =>
+    h("span", { class: "hero-word", style: "animation-delay:" + (0.1 + i * 0.14) + "s" }, word + " "));
 
   const search = h("input", { type: "search", placeholder: "What are you looking for today?", "aria-label": "Search products" });
-  const heroForm = h("form", { class: "hero-search", onsubmit: (event) => {
+  const searchForm = h("form", { class: "hero-search", onsubmit: (event) => {
     event.preventDefault();
     shopState.q = search.value.trim();
     go("#/shop");
   } }, search, h("button", { class: "btn primary big", type: "submit" }, "Search"));
 
   const icons = (cats.length ? cats.map((c) => c.icon) : ["🛍️", "🛒", "👕"]).slice(0, 6);
-  const hero = h("section", { class: "hero" },
+  return h("section", { class: "hero" },
     h("div", {},
       h("p", { class: "eyebrow" }, greeting()),
-      h("h1", {}, "Everything you need, in one friendly place."),
-      h("p", { class: "lead" }, "From everyday groceries to clothes you will love, pick what you like and we will look after your order from checkout to your door."),
-      heroForm,
+      h("h1", {}, headline, "⚡"),
+      h("p", { class: "hero-line" }, "Find ", rotator, " and more, all in one place."),
+      h("p", { class: "lead" }, "Pick what you like and we will look after your order from checkout to your door."),
+      searchForm,
       h("div", { class: "hero-actions" },
         h("a", { class: "btn primary big", href: "#/shop" }, "Start shopping"),
-        h("a", { class: "btn big", href: "#/home", onclick: (event) => {
-          event.preventDefault();
-          const target = document.getElementById("categories");
-          if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth" });
-        } }, "Browse categories"))),
-    h("div", { class: "hero-art", "aria-hidden": "true" }, icons.map((icon) => h("div", { class: "art-tile" }, icon))));
+        h("a", { class: "btn big", href: "#/deals" }, "See crazy deals ⚡"))),
+    h("div", { class: "hero-art", "aria-hidden": "true" },
+      icons.map((icon, i) => h("div", { class: "art-tile", style: "--i:" + i + ";--r:" + (i % 2 ? 4 : -4) + "deg" }, icon))));
+}
+
+function productRow(title, subtitle, list, href = "#/shop") {
+  return h("section", {},
+    h("div", { class: "section-head" },
+      h("div", {}, h("h2", {}, title), h("p", { class: "muted small" }, subtitle)),
+      h("a", { href }, "See all →")),
+    h("div", { class: "grid" }, list.map(productCard)));
+}
+
+async function viewHome() {
+  const products = await api("/products", { auth: false });
+  setCatalog(products);
+  const cats = state.categories;
 
   const nudge = state.cartCount > 0
     ? h("div", { class: "nudge" },
@@ -544,6 +811,7 @@ async function viewHome() {
             h("span", { class: "muted small" }, c.product_count + (c.product_count === 1 ? " item" : " items"))))))
     : null;
 
+  const hot = products.filter(hasDeal).sort(SORTS.deal).slice(0, 4);
   const loved = products.filter((p) => p.rating_count > 0).sort(SORTS.rating).slice(0, 4);
   const fresh = products.slice().sort(SORTS.newest).slice(0, 4);
 
@@ -553,8 +821,10 @@ async function viewHome() {
     h("div", { class: "feature" }, h("div", { class: "emoji", "aria-hidden": "true" }, "⭐"), h("h3", {}, "Honest reviews"), h("p", { class: "muted small" }, "Only customers who bought a product can review it, so the ratings are real.")));
 
   show(
-    hero,
+    homeHero(cats),
+    promoCarousel(),
     nudge,
+    hot.length ? productRow("Crazy deals ⚡", "Prices cut right now, biggest savings first", hot, "#/deals") : null,
     tiles,
     loved.length ? productRow("Customer favourites", "Loved by the people who bought them", loved) : null,
     fresh.length ? productRow("Just in", "The newest things on our shelves", fresh) : null,
@@ -563,9 +833,39 @@ async function viewHome() {
   );
 }
 
+// ---------- deals ----------
+async function viewDeals(slug) {
+  const products = await api("/products", { auth: false });
+  setCatalog(products);
+  const deals = products.filter(hasDeal);
+  const category = slug ? state.categories.find((c) => c.slug === slug) : null;
+  const list = deals
+    .filter((p) => !category || (p.category && p.category.id === category.id))
+    .sort(SORTS.deal);
+  const withDeals = state.categories.filter((c) => deals.some((p) => p.category && p.category.id === c.id));
+
+  const chips = h("nav", { class: "cat-chips", "aria-label": "Deal categories" },
+    h("a", { class: "cat-chip" + (category ? "" : " on"), href: "#/deals" }, "All deals"),
+    withDeals.map((c) =>
+      h("a", { class: "cat-chip" + (category && c.id === category.id ? " on" : ""), href: "#/deals/" + c.slug }, c.icon + " " + c.name)));
+
+  show(
+    h("div", { class: "page-head" },
+      h("h1", {}, "⚡ Crazy deals" + (category ? ": " + category.name : "")),
+      h("p", { class: "muted" }, "The biggest savings come first. Prices shown are what you pay.")),
+    chips,
+    list.length
+      ? h("div", { class: "grid" }, list.map(productCard))
+      : h("div", { class: "card" },
+          h("p", {}, "No deals here right now. New offers appear here as soon as we add them!"),
+          h("a", { class: "btn primary", href: "#/shop" }, "Browse the shop"))
+  );
+}
+
 // ---------- shop ----------
 async function viewShop(slug) {
   const products = await api("/products", { auth: false });
+  setCatalog(products);
   const category = slug ? state.categories.find((c) => c.slug === slug) : null;
 
   if (slug && !category) {
@@ -594,7 +894,7 @@ async function viewShop(slug) {
 
   const search = h("input", { type: "search", placeholder: "Search products", value: shopState.q, "aria-label": "Search products" });
   const sort = h("select", { "aria-label": "Sort products" },
-    [["newest", "Newest"], ["price_asc", "Price: low to high"], ["price_desc", "Price: high to low"], ["rating", "Top rated"]]
+    [["newest", "Newest"], ["deal", "Biggest discount"], ["price_asc", "Price: low to high"], ["price_desc", "Price: high to low"], ["rating", "Top rated"]]
       .map(([value, text]) => h("option", { value, selected: value === shopState.sort }, text)));
   const stockOnly = h("input", { type: "checkbox", checked: shopState.inStock });
   const count = h("p", { class: "muted small" });
@@ -649,9 +949,11 @@ function productCard(p) {
     onclick: () => addToCart(p, button, picker ? picker.value : "", 1),
   }, soldOut ? "Out of stock" : "Add to cart");
   return h("article", { class: "card product" },
-    h("a", { href: "#/product/" + p.id, "aria-label": "View " + p.name }, productImage(p)),
+    h("a", { class: "badge-wrap", href: "#/product/" + p.id, "aria-label": "View " + p.name },
+      hasDeal(p) ? h("span", { class: "deal-badge" }, "-" + p.discount_percent + "%") : null,
+      productImage(p)),
     h("h3", {}, h("a", { class: "plain", href: "#/product/" + p.id }, p.name)),
-    h("p", { class: "price" }, priceLabel(p)),
+    priceLine(p),
     ratingLine(p),
     h("p", { class: "muted small" },
       soldOut ? "Currently unavailable" : p.stock <= 5 ? "Only " + p.stock + " left" : "In stock"),
@@ -692,10 +994,12 @@ async function viewProduct(id) {
   const sizes = product.sizes || [];
   const label = optionLabel(product);
   const soldOut = product.stock <= 0;
+  const percent = product.discount_percent || 0;
   let chosen = "";
   let quantity = 1;
 
-  const priceEl = h("p", { class: "price big-price" }, priceLabel(product));
+  const first = priceInfo(product);
+  const priceEl = h("p", { class: "price big-price price-line" }, ...priceParts(first.was, first.low, percent, first.from));
 
   const chips = sizes.map((s) => {
     const chip = h("button", {
@@ -706,7 +1010,7 @@ async function viewProduct(id) {
           c.className = "chip" + (c === chip ? " on" : "");
           c.setAttribute("aria-pressed", c === chip ? "true" : "false");
         });
-        priceEl.replaceChildren(document.createTextNode(money(s.price != null ? s.price : product.price)));
+        priceEl.replaceChildren(...priceParts(s.price != null ? s.price : product.price, s.sale_price, percent));
       },
     }, optionText(s, product));
     return chip;
@@ -939,7 +1243,10 @@ async function viewCart() {
       h("div", { class: "grow" },
         h("a", { class: "plain", href: "#/product/" + item.product_id }, h("strong", {}, item.name)),
         item.size ? h("div", { class: "small" }, (item.option_label || "Size") + ": " + item.size) : null,
-        h("div", { class: "muted small" }, money(item.price) + " each")),
+        h("div", { class: "small price-line" },
+          h("span", { class: "muted" }, money(item.price) + " each"),
+          item.discount_percent > 0 ? h("s", { class: "price-was" }, money(item.original_price)) : null,
+          item.discount_percent > 0 ? h("span", { class: "save-pill" }, "-" + item.discount_percent + "%") : null)),
       h("div", { class: "qty" },
         h("button", { class: "btn small", "aria-label": "Decrease quantity", onclick: () => changeQuantity(item, item.quantity - 1) }, "-"),
         h("span", {}, item.quantity),
@@ -948,7 +1255,9 @@ async function viewCart() {
       h("button", { class: "btn small ghost", onclick: () => removeItem(item) }, "Remove"))
   );
 
-  const checkout = h("button", { class: "btn primary", onclick: async () => {
+  const saved = cart.items.reduce((sum, i) => sum + (i.original_price - i.price) * i.quantity, 0);
+
+  const checkout = h("button", { class: "btn primary big", onclick: async () => {
     checkout.disabled = true;
     try {
       const order = await api("/orders", { method: "POST" });
@@ -964,7 +1273,8 @@ async function viewCart() {
     h("h1", {}, "Your cart"),
     h("div", { class: "card" },
       rows,
-      h("div", { class: "total" }, h("span", {}, "Total"), h("span", {}, money(cart.total)))),
+      h("div", { class: "total" }, h("span", {}, "Total"), h("span", {}, money(cart.total))),
+      saved > 0.005 ? h("div", { class: "saving" }, "🎉 You are saving " + money(saved) + " on this order!") : null),
     checkout
   );
 }
@@ -1323,12 +1633,16 @@ function categorySelect(selectedId) {
     state.categories.map((c) => h("option", { value: String(c.id), selected: c.id === selectedId }, c.icon + " " + c.name)));
 }
 
+const discountOf = (input) => Math.min(90, Math.max(0, Number.parseInt(input.value || "0", 10) || 0));
+
 async function adminProducts() {
   const products = await api("/products", { auth: false });
+  setCatalog(products);
 
   const name = h("input", { placeholder: "Name", required: true, "aria-label": "Product name" });
   const category = categorySelect(null);
   const price = h("input", { type: "number", step: "0.01", min: "0", placeholder: "Price", required: true, "aria-label": "Price" });
+  const discount = h("input", { type: "number", step: "1", min: "0", max: "90", placeholder: "Discount % (optional)", "aria-label": "Discount percent" });
   const stock = h("input", { type: "number", step: "1", min: "0", placeholder: "Stock", required: true, "aria-label": "Stock" });
   const sizes = h("input", { placeholder: "Options and stock, e.g. S:10, M:5 (optional)", "aria-label": "Sizes and stock" });
   const description = h("textarea", { rows: "3", maxlength: "2000", placeholder: "Description (optional)", "aria-label": "Description" });
@@ -1344,6 +1658,7 @@ async function adminProducts() {
         category_id: category.value ? Number(category.value) : null,
         description: description.value.trim(),
         price: Number(price.value),
+        discount_percent: discountOf(discount),
         stock: sizeList.length ? 0 : parseInt(stock.value || "0", 10),
         sizes: sizeList,
       } });
@@ -1362,7 +1677,7 @@ async function adminProducts() {
       toast(e.message, "error");
     }
   } },
-    h("div", { class: "inline-form" }, name, category, price, stock, sizes),
+    h("div", { class: "inline-form" }, name, category, price, discount, stock, sizes),
     description,
     h("div", { class: "inline-form" }, photos, h("button", { class: "btn primary", type: "submit" }, "Add product")));
 
@@ -1370,6 +1685,7 @@ async function adminProducts() {
     const n = h("input", { value: p.name, "aria-label": "Name" });
     const cat = categorySelect(p.category ? p.category.id : null);
     const pr = h("input", { type: "number", step: "0.01", min: "0", value: String(p.price), "aria-label": "Price" });
+    const dc = h("input", { type: "number", step: "1", min: "0", max: "90", value: String(p.discount_percent || 0), "aria-label": "Discount percent" });
     const hasSizes = (p.sizes || []).length > 0;
     const st = h("input", { type: "number", step: "1", min: "0", value: String(hasSizes ? 0 : p.stock), disabled: hasSizes, "aria-label": "Stock" });
     const sz = h("input", { value: sizesText(p), placeholder: "Options e.g. S:10, M:5", "aria-label": "Sizes and stock" });
@@ -1384,6 +1700,7 @@ async function adminProducts() {
           category_id: cat.value ? Number(cat.value) : null,
           description: desc.value.trim(),
           price: Number(pr.value),
+          discount_percent: discountOf(dc),
           stock: sizeList.length ? 0 : parseInt(st.value || "0", 10),
           sizes: sizeList,
         } });
@@ -1443,7 +1760,7 @@ async function adminProducts() {
     } }, "Add photos");
 
     return h("div", { class: "admin-product" },
-      h("div", { class: "inline-form" }, thumb({ image_url: p.image_url, name: p.name }), h("span", { class: "muted small" }, "#" + p.id), n, cat, pr, st, sz),
+      h("div", { class: "inline-form" }, thumb({ image_url: p.image_url, name: p.name }), h("span", { class: "muted small" }, "#" + p.id), n, cat, pr, dc, st, sz),
       desc,
       h("div", { class: "inline-form" }, save, del),
       images.length ? photoBar : null,
@@ -1453,7 +1770,7 @@ async function adminProducts() {
   return h("div", {},
     h("div", { class: "card" }, h("h2", {}, "Add a product"),
       h("p", { class: "muted small" },
-        "Choose a category, then write its options with their stock: S:10, M:5 for clothes. For groceries or anything sold in packs, add each pack's own price after the stock: 500 g:20:40, 1 kg:10:75. Leave options empty for products without any. Up to 8 photos per product; the first one is the main photo."),
+        "Choose a category, then write its options with their stock: S:10, M:5 for clothes. For groceries or anything sold in packs, add each pack's own price after the stock: 500 g:20:40, 1 kg:10:75. Leave options empty for products without any. The discount box puts that percent off (0 means no deal). Up to 8 photos per product; the first one is the main photo."),
       addForm),
     h("div", { class: "card" }, h("h2", {}, "Products"), rows.length ? rows : h("p", { class: "muted" }, "No products yet.")));
 }
@@ -1501,15 +1818,33 @@ async function adminCategories() {
         toast(e.message, "error");
       }
     } }, "Delete");
-    return h("div", { class: "inline-form row" }, i, n, o,
-      h("span", { class: "muted small" }, c.product_count + (c.product_count === 1 ? " product" : " products")), save, del);
+
+    const percent = h("input", { type: "number", min: "0", max: "90", step: "1", value: "0", "aria-label": "Discount percent for " + c.name });
+    const applySale = h("button", { class: "btn small primary", onclick: async () => {
+      const value = discountOf(percent);
+      if (!confirm("Put every product in " + c.name + " at " + value + "% off? (0 takes the sale off.)")) return;
+      try {
+        const result = await api("/categories/" + c.id + "/discount", { method: "PUT", json: { percent: value } });
+        toast(result.updated + (result.updated === 1 ? " product is" : " products are") + " now " + (value ? value + "% off." : "at full price."), "ok");
+        render();
+      } catch (e) {
+        toast(e.message, "error");
+      }
+    } }, "Apply sale to all");
+
+    return h("div", { class: "admin-product" },
+      h("div", { class: "inline-form" }, i, n, o,
+        h("span", { class: "muted small" }, c.product_count + (c.product_count === 1 ? " product" : " products")), save, del),
+      h("div", { class: "deal-tool" }, h("span", { class: "muted small" }, "Sale for the whole category:"), percent, h("span", { class: "muted small" }, "% off"), applySale));
   });
 
   return h("div", {},
     h("div", { class: "card" }, h("h2", {}, "Add a category"),
       h("p", { class: "muted small" }, "The option name is what customers choose between in that category: Size for clothes, Pack size for groceries, Colour for accessories, and so on."),
       addForm),
-    h("div", { class: "card" }, h("h2", {}, "Categories"), rows.length ? rows : h("p", { class: "muted" }, "No categories yet.")));
+    h("div", { class: "card" }, h("h2", {}, "Categories and sales"),
+      h("p", { class: "muted small" }, "Want crazy discounts on groceries? Type a percent next to Groceries and click Apply sale to all. The banners and the Deals page fill themselves in."),
+      rows.length ? rows : h("p", { class: "muted" }, "No categories yet.")));
 }
 
 async function adminOrders() {
@@ -1626,6 +1961,23 @@ async function start() {
 
   await loadMe();
   await loadCategories();
+  await loadCatalog();
+
+  // Clicking the shop name plays the welcome again
+  const brand = document.getElementById("brand-link");
+  if (brand) {
+    brand.addEventListener("click", (event) => {
+      event.preventDefault();
+      showWelcome();
+      go("#/home");
+    });
+  }
+  // A new visitor on the home page gets the welcome once per visit
+  if (!paid && !cancelled && location.hash === "#/home" && !sessionStorage.getItem("welcomed")) {
+    sessionStorage.setItem("welcomed", "1");
+    showWelcome();
+  }
+
   if (paid) {
     state.poll = 5;
     toast("Thank you! Your payment was received. Your order will update in a few seconds.", "ok");
