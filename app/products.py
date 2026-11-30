@@ -42,7 +42,10 @@ class SizeIn(BaseModel):
 class SizeOut(BaseModel):
     label: str
     stock: int
+    # The option's own price, or None when it costs the same as the product
     price: float | None
+    # What a customer pays for this option right now, after any discount
+    sale_price: float
 
 
 class CategoryRef(BaseModel):
@@ -62,6 +65,8 @@ class ProductIn(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     description: str = Field(default="", max_length=2000)
     price: float = Field(ge=0)
+    # Percent off, from 0 (no deal) to 90
+    discount_percent: int = Field(default=0, ge=0, le=90)
     # Used only when the product has no sizes
     stock: int = Field(default=0, ge=0)
     category_id: int | None = None
@@ -81,6 +86,9 @@ class ProductOut(BaseModel):
     name: str
     description: str
     price: float
+    discount_percent: int
+    # The price after the discount (the same as price when there is no deal)
+    sale_price: float
     # Total available. For a product with sizes this is the sum of its sizes.
     stock: int
     category: CategoryRef | None
@@ -93,6 +101,11 @@ class ProductOut(BaseModel):
 
 
 # ---------- Helpers ----------
+def apply_discount(price: float, percent: int | None) -> float:
+    """The price after taking a percentage off (0 or None means no discount)."""
+    return round(price * (100 - (percent or 0)) / 100, 2)
+
+
 def photo_url(photo_id: int) -> str:
     return f"/photos/{photo_id}"
 
@@ -113,14 +126,23 @@ def main_photo_urls(db: Session, product_ids: list[int]) -> dict[int, str]:
 def products_out(db: Session, products: list[ProductDB]) -> list[ProductOut]:
     ids = [p.id for p in products]
 
+    by_id = {p.id: p for p in products}
+
     sizes = defaultdict(list)
     for size in (
         db.query(ProductSizeDB)
         .filter(ProductSizeDB.product_id.in_(ids))
         .order_by(ProductSizeDB.id)
     ):
+        owner = by_id[size.product_id]
+        base = size.price if size.price is not None else owner.price
         sizes[size.product_id].append(
-            SizeOut(label=size.label, stock=size.stock, price=size.price)
+            SizeOut(
+                label=size.label,
+                stock=size.stock,
+                price=size.price,
+                sale_price=apply_discount(base, owner.discount_percent),
+            )
         )
 
     # Only the ids are read here, not the photos themselves
@@ -164,6 +186,8 @@ def products_out(db: Session, products: list[ProductDB]) -> list[ProductOut]:
                 name=product.name,
                 description=product.description or "",
                 price=product.price,
+                discount_percent=product.discount_percent or 0,
+                sale_price=apply_discount(product.price, product.discount_percent),
                 stock=total,
                 category=categories.get(product.category_id),
                 sizes=product_sizes,
@@ -250,6 +274,7 @@ def create_product(
         description=body.description.strip(),
         category_id=body.category_id,
         price=body.price,
+        discount_percent=body.discount_percent,
         stock=sum(s.stock for s in body.sizes) if body.sizes else body.stock,
     )
     db.add(product)
@@ -273,6 +298,7 @@ def update_product(
     product.description = body.description.strip()
     product.category_id = body.category_id
     product.price = body.price
+    product.discount_percent = body.discount_percent
     product.stock = sum(s.stock for s in body.sizes) if body.sizes else body.stock
     replace_sizes(db, product.id, body.sizes)
     db.commit()
