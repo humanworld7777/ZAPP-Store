@@ -18,7 +18,7 @@ from .models import (
     UserDB,
 )
 from .payments import router as payments_router
-from .products import main_photo_urls
+from .products import apply_discount, main_photo_urls
 from .products import router as products_router
 from .reviews import router as reviews_router
 from .site import router as site_router
@@ -48,7 +48,11 @@ class CartItemOut(BaseModel):
     name: str
     size: str
     option_label: str
+    # What the customer pays for one, after any discount
     price: float
+    # The price before the discount
+    original_price: float
+    discount_percent: int
     quantity: int
     subtotal: float
     image_url: str | None
@@ -104,7 +108,9 @@ def build_cart(db: Session, user: UserDB) -> CartOut:
 
     items = []
     for r in rows:
-        price = option_prices.get((r.product_id, r.size), r.product.price)
+        original = option_prices.get((r.product_id, r.size), r.product.price)
+        percent = r.product.discount_percent or 0
+        price = apply_discount(original, percent)
         items.append(
             CartItemOut(
                 product_id=r.product_id,
@@ -112,6 +118,8 @@ def build_cart(db: Session, user: UserDB) -> CartOut:
                 size=r.size,
                 option_label=option_labels.get(r.product_id, "Size"),
                 price=price,
+                original_price=original,
+                discount_percent=percent,
                 quantity=r.quantity,
                 subtotal=round(price * r.quantity, 2),
                 image_url=photos.get(r.product_id),
@@ -306,9 +314,10 @@ def checkout(
         else:
             product.stock -= item.quantity
 
-        unit_price = product.price
+        base_price = product.price
         if size_row is not None and size_row.price is not None:
-            unit_price = size_row.price
+            base_price = size_row.price
+        unit_price = apply_discount(base_price, product.discount_percent)
 
         order.items.append(
             OrderItemDB(
