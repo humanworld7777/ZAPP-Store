@@ -45,6 +45,8 @@ class ProductDB(Base):
     )
     description: Mapped[str] = mapped_column(Text, default="", server_default="")
     price: Mapped[float] = mapped_column(Float)
+    # Percent taken off the price right now (0 means no deal)
+    discount_percent: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     stock: Mapped[int] = mapped_column(Integer, default=0)
 
 
