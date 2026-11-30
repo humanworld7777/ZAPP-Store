@@ -1,4 +1,4 @@
-# Ecom API
+# ZAPP Store
 
 A small e-commerce backend built with FastAPI, SQLAlchemy and PostgreSQL.
 
