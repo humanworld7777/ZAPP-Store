@@ -41,6 +41,10 @@ class CategoryIn(BaseModel):
         return value.strip() or "🛍️"
 
 
+class DiscountIn(BaseModel):
+    percent: int = Field(ge=0, le=90)
+
+
 class CategoryOut(BaseModel):
     id: int
     name: str
@@ -183,3 +187,23 @@ def delete_category(
         )
         db.delete(category)
         db.commit()
+
+
+@router.put("/categories/{category_id}/discount", tags=["categories"])
+def set_category_discount(
+    category_id: int,
+    body: DiscountIn,
+    db: Session = Depends(get_db),
+    admin: UserDB = Depends(require_admin),
+):
+    """Put every product of a category on sale (or take the sale off with 0)."""
+    category = db.get(CategoryDB, category_id)
+    if not category:
+        raise HTTPException(status_code=404, detail="Category not found")
+    updated = (
+        db.query(ProductDB)
+        .filter(ProductDB.category_id == category_id)
+        .update({ProductDB.discount_percent: body.percent})
+    )
+    db.commit()
+    return {"updated": updated, "percent": body.percent}
