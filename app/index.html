@@ -5,20 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZAPP Store</title>
 <style>
+  /* =====================================================================
+     THEME COLOURS: change the colours of the whole shop right here.
+     Colours are #rrggbb codes. Find one with any "colour picker" on Google.
+     Light colours come first. The second block is the dark version that
+     people see when their phone or computer is set to dark mode.
+     ===================================================================== */
   :root {
-    --bg: #fffaf5; --card: #ffffff; --text: #2b2320; --muted: #7a6b62;
-    --line: #eee3da; --accent: #6741d9; --accent-text: #ffffff;
-    --ok: #2b8a3e; --err: #c92a2a; --warn: #b36200;
-    --shadow: 0 8px 28px rgba(120, 70, 30, .10);
-    --hero-a: #fff0e0; --hero-b: #ffe0ea;
+    /* page */
+    --bg: #ffffff;           /* page background */
+    --card: #ffffff;         /* header, cards and boxes */
+    --text: #1f2328;         /* main text */
+    --muted: #6b7280;        /* quieter text */
+    --line: #e8e8ec;         /* thin borders and dividers */
+    /* the main brand colour: buttons, links, top strip, highlights */
+    --accent: #d9480f;
+    --accent-text: #ffffff;  /* writing on top of the main colour */
+    /* extras */
+    --sale: #e03131;         /* red discount badges */
+    --star: #f5a524;         /* review stars */
+    --ok: #2b8a3e;           /* good news (paid, delivered, savings) */
+    --err: #c92a2a;          /* errors and cancelled */
+    --warn: #b36200;         /* waiting for payment */
+    /* the big welcome area on the home page */
+    --hero-a: #fff0e0;
+    --hero-b: #ffe0ea;
+    /* the full-screen animated welcome */
+    --splash-1: #ff9a5b;     /* glowing colour, top left */
+    --splash-2: #ff4d8d;     /* glowing colour, bottom right */
+    --splash-3: #2b1055;     /* dark base, first colour */
+    --splash-4: #7a2048;     /* dark base, second colour */
+    --glow: #ffd166;         /* glow around the lightning bolt */
+    --shadow: 0 8px 28px rgba(0, 0, 0, .08);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #17120f; --card: #211a16; --text: #f4ebe4; --muted: #b5a59a;
       --line: #3a2e27; --accent: #ff8a5b; --accent-text: #1b110c;
+      --sale: #ff6b6b; --star: #ffc93c;
       --ok: #69db7c; --err: #ff8787; --warn: #ffc078;
-      --shadow: 0 8px 28px rgba(0, 0, 0, .35);
       --hero-a: #2b1d14; --hero-b: #2d1923;
+      --shadow: 0 8px 28px rgba(0, 0, 0, .35);
     }
   }
   * { box-sizing: border-box; }
@@ -120,7 +147,7 @@
   .admin-product:last-child { border-bottom: 0; }
   .inline-form input[type="file"] { flex: 2 1 200px; }
   .plain { color: inherit; text-decoration: none; }
-  .stars { color: #f5a524; letter-spacing: 1px; }
+  .stars { color: var(--star); letter-spacing: 1px; }
   .stars .off { color: var(--line); }
   .rating { margin: 0; }
   .controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
@@ -144,10 +171,10 @@
   .bars { flex: 1 1 220px; display: grid; gap: .25rem; }
   .bar-row { display: grid; grid-template-columns: 2.4rem 1fr 2rem; gap: .5rem; align-items: center; font-size: .85rem; }
   .bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
-  .fill { height: 100%; background: #f5a524; }
+  .fill { height: 100%; background: var(--star); }
   .star-picker { display: flex; gap: .1rem; }
   .star-btn { font-size: 1.7rem; background: none; border: 0; cursor: pointer; color: var(--line); padding: 0 .1rem; }
-  .star-btn.on { color: #f5a524; }
+  .star-btn.on { color: var(--star); }
   textarea { font: inherit; padding: .5rem .65rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); width: 100%; resize: vertical; }
   .review { padding: .75rem 0; border-bottom: 1px solid var(--line); }
   .review:last-child { border-bottom: 0; }
@@ -219,7 +246,7 @@
 
   /* ---- animated welcome ---- */
   .welcome { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; text-align: center; padding: 2rem; color: #fff; cursor: pointer; overflow: hidden;
-    background: radial-gradient(circle at 25% 20%, rgba(255,154,91,.75), transparent 55%), radial-gradient(circle at 80% 85%, rgba(255,77,141,.7), transparent 50%), linear-gradient(135deg, #2b1055, #7a2048);
+    background: radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--splash-1) 75%, transparent), transparent 55%), radial-gradient(circle at 80% 85%, color-mix(in srgb, var(--splash-2) 70%, transparent), transparent 50%), linear-gradient(135deg, var(--splash-3), var(--splash-4));
     animation: welcomeIn .4s ease both; }
   .welcome.out { animation: welcomeOut .45s ease both; pointer-events: none; }
   @keyframes welcomeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -230,7 +257,7 @@
   .w-inner { position: relative; z-index: 1; display: grid; gap: .75rem; justify-items: center; }
   .w-bolt { font-size: clamp(3.5rem, 12vw, 6rem); line-height: 1; animation: boltZap 1s cubic-bezier(.2,1.4,.4,1) both, glow 1.6s ease-in-out 1s infinite; }
   @keyframes boltZap { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 60% { transform: scale(1.3) rotate(8deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
-  @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 6px #ffd166); } 50% { filter: drop-shadow(0 0 22px #ffd166); } }
+  @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 6px var(--glow)); } 50% { filter: drop-shadow(0 0 22px var(--glow)); } }
   .w-title { font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 800; letter-spacing: .02em; margin: 0; color: #fff; }
   .w-letter { display: inline-block; opacity: 0; transform: translateY(24px) scale(.6); animation: letterPop .5s cubic-bezier(.2,1.4,.4,1) forwards; }
   @keyframes letterPop { to { opacity: 1; transform: none; } }
@@ -270,7 +297,7 @@
 
   /* ---- deals and prices ---- */
   .badge-wrap { position: relative; display: block; }
-  .deal-badge { position: absolute; top: .5rem; left: .5rem; z-index: 1; background: #e03131; color: #fff; font-weight: 800; font-size: .8rem; padding: .2rem .55rem; border-radius: 999px; box-shadow: 0 4px 10px rgba(224, 49, 49, .35); animation: pulse 2s ease-in-out infinite; }
+  .deal-badge { position: absolute; top: .5rem; left: .5rem; z-index: 1; background: var(--sale); color: #fff; font-weight: 800; font-size: .8rem; padding: .2rem .55rem; border-radius: 999px; box-shadow: 0 4px 10px color-mix(in srgb, var(--sale) 35%, transparent); animation: pulse 2s ease-in-out infinite; }
   @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
   .price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .5rem; }
   .price-now { font-weight: 800; }
@@ -599,6 +626,9 @@ function firstName() {
   return /^[A-Za-z]{2,20}$/.test(local) ? local.charAt(0).toUpperCase() + local.slice(1).toLowerCase() : "";
 }
 
+// Colours of the category tiles and the offer banners, as "hue" numbers from 0 to 360:
+// 0 red, 30 orange, 50 yellow, 140 green, 180 teal, 210 blue, 275 purple, 340 pink.
+// For one single colour family, use similar numbers everywhere, e.g. [210, 200, 220, 210, 205, 215, 210, 200].
 const HUES = [18, 140, 340, 200, 275, 48, 170, 0];
 
 // ---------- the product list the whole page shares ----------
@@ -693,12 +723,12 @@ function promoSlides() {
   }));
   if (!slides.length) {
     slides.push(
-      { icon: "🛒", kicker: "Stock up", title: "Everything for your pantry", text: "Rice, dal, spices, snacks and more.", cta: "Shop groceries", href: slugFor("grocer"), hue: 140 },
-      { icon: "👕", kicker: "New in", title: "Fresh looks for every day", text: "Tees, hoodies, kurtas and more.", cta: "Shop clothing", href: slugFor("cloth"), hue: 340 },
-      { icon: "🏠", kicker: "For your home", title: "Little things that make a home", text: "Kitchen and home essentials.", cta: "Shop home and kitchen", href: slugFor("home"), hue: 200 }
+      { icon: "🛒", kicker: "Stock up", title: "Everything for your pantry", text: "Rice, dal, spices, snacks and more.", cta: "Shop groceries", href: slugFor("grocer"), hue: HUES[1] },
+      { icon: "👕", kicker: "New in", title: "Fresh looks for every day", text: "Tees, hoodies, kurtas and more.", cta: "Shop clothing", href: slugFor("cloth"), hue: HUES[2] },
+      { icon: "🏠", kicker: "For your home", title: "Little things that make a home", text: "Kitchen and home essentials.", cta: "Shop home and kitchen", href: slugFor("home"), hue: HUES[3] }
     );
   }
-  slides.push({ icon: "⭐", kicker: "Real reviews", title: "Rated by people who bought", text: "Only buyers can review, so the ratings are honest.", cta: "See top rated", href: "#/shop", hue: 48 });
+  slides.push({ icon: "⭐", kicker: "Real reviews", title: "Rated by people who bought", text: "Only buyers can review, so the ratings are honest.", cta: "See top rated", href: "#/shop", hue: HUES[5] });
   return slides;
 }
 
