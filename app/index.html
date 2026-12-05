@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>ZAPP Store</title>
 <style>
   /* =====================================================================
      THEME COLOURS: change the colours of the whole shop right here.
      Colours are #rrggbb codes. Find one with any "colour picker" on Google.
-     Light colours come first. The second block is the dark version that
-     people see when their phone or computer is set to dark mode.
+     The shop always shows these light colours, even when a phone or computer
+     is set to dark mode. (A dark version is kept below but switched off.
+     To turn it on, change the word "never" back to "dark" in the two places
+     where it says prefers-color-scheme.)
      ===================================================================== */
   :root {
     /* page */
@@ -38,7 +41,7 @@
     --glow: #ffd166;         /* glow around the lightning bolt */
     --shadow: 0 8px 28px rgba(0, 0, 0, .08);
   }
-  @media (prefers-color-scheme: dark) {
+  @media (prefers-color-scheme: never) {
     :root {
       --bg: #17120f; --card: #211a16; --text: #f4ebe4; --muted: #b5a59a;
       --line: #3a2e27; --accent: #ff8a5b; --accent-text: #1b110c;
@@ -218,7 +221,7 @@
   .section-head p { margin: 0; }
   .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
   .cat-tile { display: grid; gap: .15rem; justify-items: start; padding: 1.1rem; border-radius: 18px; text-decoration: none; color: var(--text); background: hsl(var(--h) 85% 94%); transition: transform .15s ease, box-shadow .15s ease; }
-  @media (prefers-color-scheme: dark) { .cat-tile { background: hsl(var(--h) 22% 18%); } }
+  @media (prefers-color-scheme: never) { .cat-tile { background: hsl(var(--h) 22% 18%); } }
   .cat-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .cat-icon { font-size: 2rem; line-height: 1; margin-bottom: .35rem; }
   .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
@@ -268,7 +271,7 @@
   /* ---- hero ---- */
   .hero { background: linear-gradient(120deg, var(--hero-a), var(--hero-b), var(--hero-a)); background-size: 200% 200%; animation: heroShift 14s ease-in-out infinite; }
   @keyframes heroShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-  .hero-word { display: inline-block; opacity: 0; transform: translateY(18px); animation: fadeUp .6s ease forwards; }
+  .hero-word { display: inline-block; margin-right: .28em; opacity: 0; transform: translateY(18px); animation: fadeUp .6s ease forwards; }
   .hero-line { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
   .rotator { display: inline-block; color: var(--accent); transition: opacity .25s ease, transform .25s ease; }
   .rotator.swap { opacity: 0; transform: translateY(8px); }
@@ -306,6 +309,32 @@
   .saving { margin-top: 1rem; padding: .75rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--ok) 12%, var(--card)); color: var(--ok); font-weight: 700; }
   .deal-tool { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
   .deal-tool input { width: 6rem; flex: none; }
+
+  /* ---- invoice ---- */
+  .invoice { max-width: 760px; margin: 0 auto 1.5rem; padding: 2rem; background: #fff; color: #1f2328; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); position: relative; }
+  .inv-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+  .inv-brand { margin: 0 0 .25rem; font-size: 1.4rem; }
+  .inv-meta { text-align: right; }
+  .inv-meta h1 { margin: 0; font-size: 1.8rem; letter-spacing: .08em; text-transform: uppercase; }
+  .inv-meta p { margin: .1rem 0; }
+  .inv-parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 2rem; margin-bottom: 1.5rem; }
+  .inv-parties h3 { margin: 0 0 .25rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; }
+  .inv-parties p { margin: 0; }
+  .inv-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+  .inv-table th, .inv-table td { padding: .6rem .5rem; border-bottom: 1px solid #e8e8ec; text-align: left; }
+  .inv-table th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; }
+  .inv-table .num { text-align: right; white-space: nowrap; }
+  .inv-table tfoot td { border-bottom: 0; }
+  .inv-table .grand td { font-size: 1.15rem; font-weight: 800; border-top: 2px solid #1f2328; }
+  .stamp { display: inline-block; margin-top: .5rem; padding: .15rem .8rem; border: 3px solid #2b8a3e; color: #2b8a3e; border-radius: 8px; font-weight: 800; letter-spacing: .12em; transform: rotate(-6deg); }
+  .inv-thanks { text-align: center; color: #6b7280; margin: 1.5rem 0 0; }
+  .pre { white-space: pre-line; }
+  @media print {
+    .ticker, .top, .foot, #toasts, .no-print { display: none !important; }
+    body { background: #fff; }
+    main { padding: 0; max-width: none; }
+    .invoice { border: 0; box-shadow: none; padding: 0; }
+  }
 
   /* ---- gentle for people who prefer less motion ---- */
   @media (prefers-reduced-motion: reduce) {
@@ -511,7 +540,7 @@ function renderNav() {
     link("shop", "Shop", ["shop", "category", "product"]),
     link("deals", "Deals ⚡"),
     link("cart", "Cart" + (state.cartCount ? " (" + state.cartCount + ")" : "")),
-    link("orders", "My orders", ["orders", "track", "checkout"]),
+    link("orders", "My orders", ["orders", "track", "checkout", "invoice"]),
   ];
   if (state.me && state.me.is_admin) items.push(link("admin", "Admin"));
   if (state.me) {
@@ -539,6 +568,7 @@ async function render() {
     cart: viewCart,
     orders: viewOrders,
     track: viewTrack,
+    invoice: viewInvoice,
     checkout: viewCheckout,
     login: viewLogin,
     admin: viewAdmin,
@@ -676,7 +706,7 @@ function renderTicker() {
 function showWelcome() {
   if (welcomeOverlay) return;
   const letters = STORE_NAME.split("").map((ch, i) =>
-    h("span", { class: "w-letter", style: "animation-delay:" + (0.35 + i * 0.06) + "s" }, ch === " " ? " " : ch));
+    h("span", { class: "w-letter", style: "animation-delay:" + (0.35 + i * 0.06) + "s" }, ch === " " ? "\u00a0" : ch));
   const sparks = ["⚡", "🛒", "🎁", "✨", "👕", "🍯", "⚡", "🥕"].map((icon, i) =>
     h("span", { class: "w-spark", style: "--x:" + (6 + i * 12) + "%;--d:" + (i * 0.3) + "s" }, icon));
 
@@ -788,7 +818,7 @@ function homeHero(cats) {
   }
 
   const headline = ("Welcome to " + STORE_NAME).split(" ").map((word, i) =>
-    h("span", { class: "hero-word", style: "animation-delay:" + (0.1 + i * 0.14) + "s" }, word + " "));
+    h("span", { class: "hero-word", style: "animation-delay:" + (0.1 + i * 0.14) + "s" }, word));
 
   const search = h("input", { type: "search", placeholder: "What are you looking for today?", "aria-label": "Search products" });
   const searchForm = h("form", { class: "hero-search", onsubmit: (event) => {
@@ -1445,6 +1475,9 @@ function orderCard(order) {
   } else if (order.status !== "cancelled") {
     actions.push(h("a", { class: "btn", href: "#/track/" + order.id }, "Track order"));
   }
+  if (["paid", "shipped", "delivered"].includes(order.status)) {
+    actions.push(h("a", { class: "btn", href: "#/invoice/" + order.id }, "Invoice"));
+  }
   return h("div", { class: "card" },
     h("div", { class: "order-head" },
       h("strong", {}, "Order #" + order.id),
@@ -1535,6 +1568,63 @@ function addressLines(a) {
     a.city + ", " + a.state + " " + a.postal_code, h("br"),
     a.country, h("br"),
     "Phone: " + a.phone);
+}
+
+// ---------- invoice ----------
+function formatMoney(amount, currency) {
+  try {
+    return new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount);
+  } catch (e) {
+    return currency + " " + Number(amount).toFixed(2);
+  }
+}
+
+async function viewInvoice(id) {
+  if (!requireLogin()) return;
+  const inv = await api("/orders/" + id + "/invoice");
+  const m = (amount) => formatMoney(amount, inv.currency);
+  const issued = new Date(inv.issued_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+
+  const seller = h("div", {},
+    h("h2", { class: "inv-brand" }, "⚡ " + inv.seller.name),
+    inv.seller.address ? h("p", { class: "muted small pre" }, inv.seller.address) : null,
+    inv.seller.email ? h("p", { class: "muted small" }, inv.seller.email) : null,
+    inv.seller.tax_id ? h("p", { class: "muted small" }, "Tax ID: " + inv.seller.tax_id) : null);
+
+  const meta = h("div", { class: "inv-meta" },
+    h("h1", {}, "Invoice"),
+    h("p", {}, h("strong", {}, inv.number)),
+    h("p", { class: "muted small" }, "Issued " + issued),
+    h("p", { class: "muted small" }, "Order #" + inv.order_id),
+    h("span", { class: "stamp" }, inv.payment_status.toUpperCase()));
+
+  const parties = h("div", { class: "inv-parties" },
+    h("div", {}, h("h3", {}, "Billed to"), h("p", {}, inv.customer_email)),
+    inv.ship_to ? h("div", {}, h("h3", {}, "Delivered to"), addressLines(inv.ship_to)) : null);
+
+  const table = h("table", { class: "inv-table" },
+    h("thead", {}, h("tr", {},
+      h("th", {}, "Item"), h("th", { class: "num" }, "Qty"), h("th", { class: "num" }, "Price"), h("th", { class: "num" }, "Total"))),
+    h("tbody", {}, inv.lines.map((line) =>
+      h("tr", {},
+        h("td", {}, line.description),
+        h("td", { class: "num" }, String(line.quantity)),
+        h("td", { class: "num" }, m(line.unit_price)),
+        h("td", { class: "num" }, m(line.total))))),
+    h("tfoot", {},
+      h("tr", {}, h("td", { class: "num", colspan: "3" }, "Subtotal"), h("td", { class: "num" }, m(inv.subtotal))),
+      h("tr", { class: "grand" }, h("td", { class: "num", colspan: "3" }, "Total paid"), h("td", { class: "num" }, m(inv.total)))));
+
+  show(
+    h("div", { class: "invoice" },
+      h("div", { class: "inv-top" }, seller, meta),
+      parties,
+      table,
+      h("p", { class: "inv-thanks" }, "Thank you for shopping with " + inv.seller.name + "!")),
+    h("div", { class: "actions no-print", style: "justify-content:center" },
+      h("button", { class: "btn primary big", onclick: () => window.print() }, "Print or save as PDF"),
+      h("a", { class: "btn big", href: "#/orders" }, "Back to my orders"))
+  );
 }
 
 // ---------- sign in / register ----------
@@ -1902,6 +1992,9 @@ function adminOrderCard(order) {
     actions.push(h("span", { class: "muted small" }, "Waiting for the customer's delivery address."));
   } else if (["shipped"].includes(order.status)) {
     actions.push(h("button", { class: "btn primary small", onclick: () => panel.replaceChildren(trackingForm(order, refresh)) }, "Add tracking update"));
+  }
+  if (["paid", "shipped", "delivered"].includes(order.status)) {
+    actions.push(h("a", { class: "btn small", href: "#/invoice/" + order.id }, "Invoice"));
   }
   actions.push(h("button", { class: "btn small", onclick: async () => {
     try {
