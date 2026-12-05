@@ -17,6 +17,7 @@ from .models import (
     ProductSizeDB,
     UserDB,
 )
+from .invoices import router as invoices_router
 from .payments import router as payments_router
 from .products import apply_discount, main_photo_urls
 from .products import router as products_router
@@ -28,6 +29,7 @@ router.include_router(categories_router)
 router.include_router(products_router)
 router.include_router(reviews_router)
 router.include_router(payments_router)
+router.include_router(invoices_router)
 router.include_router(delivery_router)
 router.include_router(site_router)
 
