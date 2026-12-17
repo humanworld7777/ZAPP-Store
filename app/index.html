@@ -247,26 +247,73 @@
   .ticker-item { padding-right: 3rem; }
   @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-  /* ---- animated welcome ---- */
-  .welcome { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; text-align: center; padding: 2rem; color: #fff; cursor: pointer; overflow: hidden;
-    background: radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--splash-1) 75%, transparent), transparent 55%), radial-gradient(circle at 80% 85%, color-mix(in srgb, var(--splash-2) 70%, transparent), transparent 50%), linear-gradient(135deg, var(--splash-3), var(--splash-4));
-    animation: welcomeIn .4s ease both; }
-  .welcome.out { animation: welcomeOut .45s ease both; pointer-events: none; }
-  @keyframes welcomeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes welcomeOut { to { opacity: 0; transform: scale(1.04); visibility: hidden; } }
-  .w-sparks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  .w-spark { position: absolute; top: -12%; left: var(--x); font-size: 1.8rem; opacity: .85; animation: fall 3.6s linear var(--d) infinite; }
-  @keyframes fall { to { transform: translateY(120vh) rotate(360deg); } }
-  .w-inner { position: relative; z-index: 1; display: grid; gap: .75rem; justify-items: center; }
-  .w-bolt { font-size: clamp(3.5rem, 12vw, 6rem); line-height: 1; animation: boltZap 1s cubic-bezier(.2,1.4,.4,1) both, glow 1.6s ease-in-out 1s infinite; }
-  @keyframes boltZap { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 60% { transform: scale(1.3) rotate(8deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
-  @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 6px var(--glow)); } 50% { filter: drop-shadow(0 0 22px var(--glow)); } }
-  .w-title { font-size: clamp(2.2rem, 8vw, 4rem); font-weight: 800; letter-spacing: .02em; margin: 0; color: #fff; }
-  .w-letter { display: inline-block; opacity: 0; transform: translateY(24px) scale(.6); animation: letterPop .5s cubic-bezier(.2,1.4,.4,1) forwards; }
-  @keyframes letterPop { to { opacity: 1; transform: none; } }
-  .w-sub { font-size: 1.15rem; margin: 0; opacity: 0; animation: fadeUp .6s ease 1.3s forwards; }
-  .w-cta { opacity: 0; animation: fadeUp .6s ease 1.6s forwards; }
+  /* ---- cinematic welcome ---- */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .welcome { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden; color: #fff; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--splash-3) 55%, #000) 0%, #000 72%);
+    animation: welcomeIn .5s ease both; }
+  .welcome.out { animation: welcomeOut .8s ease forwards; pointer-events: none; }
+  @keyframes welcomeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes welcomeOut { to { opacity: 0; transform: scale(1.12); filter: blur(6px); visibility: hidden; } }
+  .welcome > * { pointer-events: none; }
+  .w-glow { position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 45%), color-mix(in srgb, var(--splash-1) 38%, transparent), transparent 52%); animation: glowPulse 4s ease-in-out infinite; }
+  @keyframes glowPulse { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+  .w-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .85) 100%); }
+  .w-grain { position: absolute; inset: -50%; opacity: .1; animation: grain .5s steps(4) infinite;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  @keyframes grain { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -2%); } }
+  .w-embers { position: absolute; inset: 0; overflow: hidden; }
+  .w-ember { position: absolute; bottom: -4%; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, #fff, var(--splash-1)); box-shadow: 0 0 8px var(--splash-1); animation: rise var(--t) linear var(--d) infinite; }
+  @keyframes rise { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 12% { opacity: .95; } 100% { transform: translate(30px, -110vh) scale(.4); opacity: 0; } }
+  .w-streak { position: absolute; top: 50%; left: 50%; height: 2px; width: 0; transform: translate(-50%, -50%);
+    background: linear-gradient(90deg, transparent, #fff 30%, var(--splash-1) 50%, #fff 70%, transparent);
+    box-shadow: 0 0 24px 4px color-mix(in srgb, var(--splash-1) 70%, transparent); animation: streak 1.3s cubic-bezier(.2, .7, .2, 1) .35s both; }
+  @keyframes streak { 0% { width: 0; opacity: 0; } 35% { opacity: 1; } 60% { width: 90vw; opacity: 1; } 100% { width: 110vw; opacity: 0; } }
+  .w-ring { position: absolute; top: 50%; left: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; opacity: 0;
+    border: 2px solid color-mix(in srgb, var(--splash-1) 80%, #fff); animation: ring 1.4s ease-out 1.75s both; }
+  @keyframes ring { 0% { transform: scale(.2); opacity: .9; } 100% { transform: scale(9); opacity: 0; } }
+  .w-flash { position: absolute; inset: 0; z-index: 3; background: #fff; opacity: 0; animation: flash .9s ease-out 1.75s both; }
+  @keyframes flash { 0% { opacity: 0; } 8% { opacity: .9; } 100% { opacity: 0; } }
+  .w-bar { position: absolute; left: 0; right: 0; z-index: 3; height: 0; background: #000; animation: bars 1s cubic-bezier(.2, .8, .2, 1) .2s forwards; }
+  .w-bar.top { top: 0; }
+  .w-bar.bottom { bottom: 0; }
+  @keyframes bars { to { height: 11vh; } }
+  .welcome.out .w-bar { animation: barsOut .6s ease forwards; }
+  @keyframes barsOut { from { height: 11vh; } to { height: 0; } }
+  .w-stage { position: relative; z-index: 2; display: grid; justify-items: center; gap: .4rem; padding: 0 1rem; text-align: center; animation: push 8s ease-out both; }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.09); } }
+  .w-bolt { width: clamp(64px, 14vw, 110px); height: auto; overflow: visible;
+    filter: drop-shadow(0 0 14px var(--glow)) drop-shadow(0 0 40px color-mix(in srgb, var(--splash-1) 80%, transparent)); }
+  .w-bolt-shape { fill: transparent; stroke: #fff; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 420; stroke-dashoffset: 420;
+    animation: boltDraw 1s ease .85s forwards, boltFill .5s ease 1.75s forwards; }
+  @keyframes boltDraw { to { stroke-dashoffset: 0; } }
+  @keyframes boltFill { to { fill: #ffe066; stroke: #fff6c2; } }
+  .w-title-wrap { position: relative; overflow: hidden; padding: .1em .15em; }
+  .w-title { margin: 0; font-size: clamp(3.6rem, 17vw, 9.5rem); font-weight: 900; line-height: 1; letter-spacing: .06em; color: #fff;
+    text-shadow: 0 0 22px color-mix(in srgb, var(--splash-1) 85%, transparent), 0 0 70px color-mix(in srgb, var(--splash-2) 70%, transparent); }
+  .w-letter { display: inline-block; opacity: 0; filter: blur(16px); transform: translateY(34px) scale(1.35);
+    animation: titleIn 1s cubic-bezier(.2, .8, .2, 1) calc(2.15s + var(--i) * .13s) forwards; }
+  @keyframes titleIn { to { opacity: 1; filter: blur(0); transform: none; } }
+  .w-sheen { position: absolute; top: 0; bottom: 0; left: -45%; width: 32%; transform: skewX(-20deg);
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent); animation: sheen 1.5s ease 3.2s both; }
+  @keyframes sheen { to { left: 125%; } }
+  .w-small { margin: 0; padding-left: .5em; font-size: clamp(1rem, 3.6vw, 1.7rem); font-weight: 600; text-transform: uppercase; letter-spacing: .5em;
+    color: rgba(255, 255, 255, .92); animation: spread 1.6s ease 2.9s both; }
+  @keyframes spread { from { letter-spacing: .95em; } to { letter-spacing: .5em; } }
+  .w-small-letter { display: inline-block; opacity: 0; animation: smallIn 1s ease calc(3s + var(--i) * .07s) forwards; }
+  @keyframes smallIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .w-tagline { margin: .6rem 0 0; font-size: 1.1rem; color: rgba(255, 255, 255, .85); opacity: 0; animation: fadeUp .8s ease 3.7s forwards; }
+  .w-actions { margin-top: 1rem; opacity: 0; animation: fadeUp .8s ease 4.2s forwards; }
+  .w-enter { pointer-events: auto; background: #fff; color: #111; border-color: #fff; }
+  .w-skip { position: absolute; z-index: 4; top: 1rem; right: 1rem; pointer-events: auto; cursor: pointer; font: inherit; font-size: .85rem; color: #fff;
+    background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: .35rem .9rem; }
+  /* a calm version for people who prefer less motion */
+  .welcome.calm, .welcome.calm * { animation: none !important; }
+  .welcome.calm .w-streak, .welcome.calm .w-flash, .welcome.calm .w-ring, .welcome.calm .w-sheen, .welcome.calm .w-ember, .welcome.calm .w-grain { display: none; }
+  .welcome.calm .w-letter, .welcome.calm .w-small-letter, .welcome.calm .w-tagline, .welcome.calm .w-actions { opacity: 1; filter: none; transform: none; }
+  .welcome.calm .w-bolt-shape { stroke-dashoffset: 0; fill: #ffe066; stroke: #fff6c2; }
+  .welcome.calm .w-bar { height: 8vh; }
 
   /* ---- hero ---- */
   .hero { background: linear-gradient(120deg, var(--hero-a), var(--hero-b), var(--hero-a)); background-size: 200% 200%; animation: heroShift 14s ease-in-out infinite; }
@@ -339,7 +386,7 @@
   /* ---- gentle for people who prefer less motion ---- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    .w-letter, .hero-word, .w-sub, .w-cta { opacity: 1; transform: none; }
+    .hero-word { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -702,38 +749,85 @@ function renderTicker() {
   strip.replaceChildren(h("div", { class: "ticker-track" }, items.map((m) => h("span", { class: "ticker-item" }, m))));
 }
 
-// ---------- animated welcome screen ----------
+// ---------- cinematic welcome ----------
+function svgEl(tag, attrs = {}, ...children) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  children.forEach((child) => el.append(child));
+  return el;
+}
+
+// A short film-style intro: black bars slide in, a streak of light crosses the screen,
+// a lightning bolt draws itself and flashes, then the name appears out of a blur.
+// Click anywhere, press Esc or Enter, or use the buttons to skip it.
 function showWelcome() {
   if (welcomeOverlay) return;
-  const letters = STORE_NAME.split("").map((ch, i) =>
-    h("span", { class: "w-letter", style: "animation-delay:" + (0.35 + i * 0.06) + "s" }, ch === " " ? "\u00a0" : ch));
-  const sparks = ["⚡", "🛒", "🎁", "✨", "👕", "🍯", "⚡", "🥕"].map((icon, i) =>
-    h("span", { class: "w-spark", style: "--x:" + (6 + i * 12) + "%;--d:" + (i * 0.3) + "s" }, icon));
+  const calm = reduceMotion();
+  const [first, ...others] = STORE_NAME.split(" ");
+  const small = others.join(" ");
 
-  const overlay = h("div", { class: "welcome", role: "dialog", "aria-label": "Welcome to " + STORE_NAME },
-    h("div", { class: "w-sparks", "aria-hidden": "true" }, sparks),
-    h("div", { class: "w-inner" },
-      h("div", { class: "w-bolt", "aria-hidden": "true" }, "⚡"),
-      h("h2", { class: "w-title" }, letters),
-      h("p", { class: "w-sub" }, "Great picks. Crazy deals. Happy shopping!"),
-      h("button", { class: "btn big w-cta", type: "button" }, "Start shopping")));
+  const title = h("h2", { class: "w-title", "aria-label": STORE_NAME },
+    first.split("").map((ch, i) => h("span", { class: "w-letter", "aria-hidden": "true", style: "--i:" + i }, ch)));
+  const caption = small
+    ? h("p", { class: "w-small", "aria-hidden": "true" },
+        small.split("").map((ch, i) => h("span", { class: "w-small-letter", style: "--i:" + i }, ch === " " ? "\u00a0" : ch)))
+    : null;
+
+  const embers = Array.from({ length: 24 }, (_, i) =>
+    h("span", { class: "w-ember", style: "--x:" + ((i * 41 + 7) % 100) + "%;--s:" + (2 + (i % 4)) + "px;--d:" + ((i * 0.43) % 5).toFixed(2) + "s;--t:" + (5 + (i % 4)) + "s" }));
+
+  const bolt = svgEl("svg", { class: "w-bolt", viewBox: "0 0 104 120", "aria-hidden": "true" },
+    svgEl("polygon", { class: "w-bolt-shape", points: "62,4 18,66 46,66 36,116 88,46 58,46" }));
+
+  const enter = h("button", { class: "btn big w-enter", type: "button", onclick: (event) => { event.stopPropagation(); close(); } }, "Enter the store");
+  const skip = h("button", { class: "w-skip", type: "button", onclick: (event) => { event.stopPropagation(); close(); } }, "Skip intro");
+
+  const overlay = h("div", { class: "welcome" + (calm ? " calm" : ""), role: "dialog", "aria-modal": "true", "aria-label": "Welcome to " + STORE_NAME },
+    h("div", { class: "w-glow" }),
+    h("div", { class: "w-grain" }),
+    h("div", { class: "w-vignette" }),
+    h("div", { class: "w-embers", "aria-hidden": "true" }, embers),
+    h("div", { class: "w-streak" }),
+    h("div", { class: "w-ring" }),
+    h("div", { class: "w-stage" },
+      bolt,
+      h("div", { class: "w-title-wrap" }, title, h("span", { class: "w-sheen" })),
+      caption,
+      h("p", { class: "w-tagline" }, "Great picks. Crazy deals. Happy shopping."),
+      h("div", { class: "w-actions" }, enter)),
+    h("div", { class: "w-bar top" }),
+    h("div", { class: "w-bar bottom" }),
+    h("div", { class: "w-flash" }),
+    skip);
 
   function close() {
     if (!welcomeOverlay) return;
     welcomeOverlay = null;
     clearTimeout(autoClose);
     document.removeEventListener("keydown", onKey);
-    overlay.className = "welcome out";
-    setTimeout(() => overlay.remove(), 450);
+    overlay.className = "welcome out" + (calm ? " calm" : "");
+    setTimeout(() => {
+      overlay.remove();
+      document.body.style.overflow = "";
+    }, 800);
   }
   function onKey(event) {
     if (event.key === "Escape" || event.key === "Enter") close();
   }
-  const autoClose = setTimeout(close, reduceMotion() ? 900 : 3300);
+
+  // The light follows the pointer a little, which makes the scene feel alive
+  overlay.addEventListener("pointermove", (event) => {
+    overlay.style.setProperty("--mx", (event.clientX / window.innerWidth) * 100 + "%");
+    overlay.style.setProperty("--my", (event.clientY / window.innerHeight) * 100 + "%");
+  });
   overlay.addEventListener("click", close);
   document.addEventListener("keydown", onKey);
+  const autoClose = setTimeout(close, calm ? 1800 : 6600);
+
   welcomeOverlay = overlay;
+  document.body.style.overflow = "hidden";
   document.body.append(overlay);
+  if (enter.focus) enter.focus();
 }
 
 // ---------- offer banners ----------
